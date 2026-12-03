@@ -392,8 +392,8 @@
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2AB6"}, "freq": 5,
   "signals": [
     {"id": "VOLKSWAGEN_RANGE_V2",        "path": "Trips", "fmt": {           "len": 16, "max": 65535,                  "unit": "miles"  }, "name": "Range remaining"},
-    {"id": "VOLKSWAGEN_RANGE_V2",        "path": "Trips", "fmt": {           "len": 16, "max": 65535,                  "unit": "miles"  }, "name": "Range remaining, displayed",                   "suggestedMetric": "electricRange"},
     {"id": "VOLKSWAGEN_RANGE_TOTAL_RAW", "path": "Trips", "fmt": {           "len": 16, "max": 2045,  "nullmax": 2045, "unit": "scalar" }, "name": "Total range, in the cluster's unit"},
+    {"id": "VOLKSWAGEN_RANGE_V2",        "path": "Trips", "fmt": {           "len": 16, "max": 65535,                  "unit": "miles"  }, "name": "Range remaining, displayed",                   "suggestedMetric": "electricRange"},
     {"id": "VOLKSWAGEN_RANGE_PRI_RAW",   "path": "Trips", "fmt": {"bix": 16, "len": 16, "max": 2045,  "nullmax": 2045, "unit": "scalar" }, "name": "Primary drive range, in the cluster's unit"},
     {"id": "VOLKSWAGEN_RANGE_SEC_RAW",   "path": "Trips", "fmt": {"bix": 32, "len": 16, "max": 2045,  "nullmax": 2045, "unit": "scalar" }, "name": "Secondary drive range, in the cluster's unit"},
     {"id": "VOLKSWAGEN_RANGE_UNIT", "path": "Trips", "name": "Range distance unit", "fmt": {"bix": 55, "len": 1, "map": {
@@ -414,9 +414,11 @@
   ]},
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2AB8"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_BAT_ENERGY_CONTENT", "path": "Battery", "fmt": {           "len": 32, "max": 3276,               "div": 1310770, "unit": "kilowattHours" }, "name": "Battery energy content"},
-    {"id": "VOLKSWAGEN_HVBAT_E_CONTENT",    "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1638.37, "mul": 25, "div": 1000,    "unit": "kilowattHours" }, "name": "HV battery energy content", "description": "Energy stored in the high voltage battery"},
-    {"id": "VOLKSWAGEN_HVBAT_KWH",          "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1638,    "mul": 25, "div": 1000,    "unit": "kilowattHours" }, "name": "HV battery energy",         "description": "Energy stored in the high voltage battery"}
+    {"id": "VOLKSWAGEN_2AB8_RAW",           "path": "Battery", "fmt": {           "len": 16, "max": 65535,                                 "unit": "scalar"        }, "name": "Energy read 2AB8, raw"},
+    {"id": "VOLKSWAGEN_710_2AB8_RAW",       "path": "Battery", "fmt": {           "len": 32, "max": 4294967295,                            "unit": "scalar"        }, "name": "Battery module read 2AB8, raw"},
+    {"id": "VOLKSWAGEN_BAT_ENERGY_CONTENT", "path": "Battery", "fmt": {           "len": 32, "max": 3276,                  "div": 1310770, "unit": "kilowattHours" }, "name": "Battery energy content"},
+    {"id": "VOLKSWAGEN_HVBAT_E_CONTENT",    "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1638.37,    "mul": 25, "div": 1000,    "unit": "kilowattHours" }, "name": "HV battery energy content",     "description": "Energy stored in the high voltage battery"},
+    {"id": "VOLKSWAGEN_HVBAT_KWH",          "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 1638,       "mul": 25, "div": 1000,    "unit": "kilowattHours" }, "name": "HV battery energy",             "description": "Energy stored in the high voltage battery"}
   ]},
 { "hdr": "710", "rax": "77A", "fcm1": true, "dbg": true, "cmd": {"22": "2AF7"}, "freq": 1,
   "signals": [
@@ -461,27 +463,35 @@
   ]},
 { "hdr": "713", "rax": "77D", "fcm1": true, "dbg": true, "cmd": {"22": "1800"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_FL_VSS_V2",     "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
-    {"id": "VOLKSWAGEN_FL_VSS_V2_RAW", "path": "Movement", "fmt": { "len": 16, "max": 65535,             "unit": "scalar"            }, "name": "Front left wheel speed, raw count"},
-    {"id": "VOLKSWAGEN_FL_VSS",        "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometers"        }, "name": "Front left wheel speed"}
+    {"id": "VOLKSWAGEN_FL_VSS_V2",      "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "VOLKSWAGEN_FL_VSS_V2_RAW",  "path": "Movement", "fmt": { "len": 16, "max": 65535,              "unit": "scalar"            }, "name": "Front left wheel speed, raw count"},
+    {"id": "VOLKSWAGEN_FL_VSS",         "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometers"        }, "name": "Front left wheel speed"},
+    {"id": "VOLKSWAGEN_FL_WHL_SPD",     "path": "Tires",    "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "VOLKSWAGEN_FL_VSS_V2_2021", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
   ]},
 { "hdr": "713", "rax": "77D", "fcm1": true, "dbg": true, "cmd": {"22": "1801"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_FR_VSS_V2",     "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
-    {"id": "VOLKSWAGEN_FR_VSS_V2_RAW", "path": "Movement", "fmt": { "len": 16, "max": 65535,             "unit": "scalar"            }, "name": "Front right wheel speed, raw count"},
-    {"id": "VOLKSWAGEN_FR_VSS",        "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometers"        }, "name": "Front right wheel speed"}
+    {"id": "VOLKSWAGEN_FR_VSS_V2",      "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "VOLKSWAGEN_FR_VSS_V2_RAW",  "path": "Movement", "fmt": { "len": 16, "max": 65535,              "unit": "scalar"            }, "name": "Front right wheel speed, raw count"},
+    {"id": "VOLKSWAGEN_FR_VSS",         "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometers"        }, "name": "Front right wheel speed"},
+    {"id": "VOLKSWAGEN_FR_WHL_SPD",     "path": "Tires",    "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"},
+    {"id": "VOLKSWAGEN_FR_VSS_V2_2021", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Front right wheel speed"}
   ]},
 { "hdr": "713", "rax": "77D", "fcm1": true, "dbg": true, "cmd": {"22": "1802"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_RL_VSS_V2",     "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
-    {"id": "VOLKSWAGEN_RL_VSS_V2_RAW", "path": "Movement", "fmt": { "len": 16, "max": 65535,             "unit": "scalar"            }, "name": "Rear left wheel speed, raw count"},
-    {"id": "VOLKSWAGEN_RL_VSS",        "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometers"        }, "name": "Rear left wheel speed"}
+    {"id": "VOLKSWAGEN_RL_VSS_V2",      "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "VOLKSWAGEN_RL_VSS_V2_RAW",  "path": "Movement", "fmt": { "len": 16, "max": 65535,              "unit": "scalar"            }, "name": "Rear left wheel speed, raw count"},
+    {"id": "VOLKSWAGEN_RL_VSS",         "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometers"        }, "name": "Rear left wheel speed"},
+    {"id": "VOLKSWAGEN_RL_WHL_SPD",     "path": "Tires",    "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
+    {"id": "VOLKSWAGEN_RL_VSS_V2_2021", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"}
   ]},
 { "hdr": "713", "rax": "77D", "fcm1": true, "dbg": true, "cmd": {"22": "1803"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_RR_VSS_V2",     "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
-    {"id": "VOLKSWAGEN_RR_VSS_V2_RAW", "path": "Movement", "fmt": { "len": 16, "max": 65535,             "unit": "scalar"            }, "name": "Rear right wheel speed, raw count"},
-    {"id": "VOLKSWAGEN_RR_VSS",        "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "kilometers"        }, "name": "Rear right wheel speed"}
+    {"id": "VOLKSWAGEN_RR_VSS_V2",      "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "VOLKSWAGEN_RR_VSS_V2_RAW",  "path": "Movement", "fmt": { "len": 16, "max": 65535,              "unit": "scalar"            }, "name": "Rear right wheel speed, raw count"},
+    {"id": "VOLKSWAGEN_RR_VSS",         "path": "Movement", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "kilometers"        }, "name": "Rear right wheel speed"},
+    {"id": "VOLKSWAGEN_RR_WHL_SPD",     "path": "Tires",    "fmt": { "len": 16, "max": 655,    "div": 100, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "VOLKSWAGEN_RR_VSS_V2_2021", "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
   ]},
 { "hdr": "713", "rax": "77D", "fcm1": true, "dbg": true, "cmd": {"22": "1804"}, "freq": 0.25,
   "signals": [
@@ -554,8 +564,8 @@
   ]},
 { "hdr": "713", "rax": "77D", "dbg": true, "cmd": {"22": "2B1B"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_TIRE_FL_SPD_713", "path": "Movement", "fmt": { "len": 16, "max": 1000,           "div": 10,  "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
-    {"id": "VOLKSWAGEN_TIRE_FL_SPD_V3",  "path": "Movement", "fmt": { "len": 16, "max": 1000, "mul": 9, "div": 160, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
+    {"id": "VOLKSWAGEN_TIRE_FL_SPD_713",   "path": "Movement", "fmt": { "len": 16, "max": 1000,           "div": 10,  "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "VOLKSWAGEN_TIRE_FL_SPD_V3_V2", "path": "Movement", "fmt": { "len": 16, "max": 1000, "mul": 9, "div": 160, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
   ]},
 { "hdr": "713", "rax": "77D", "dbg": true, "cmd": {"22": "2B1C"}, "freq": 30,
   "signals": [
@@ -569,8 +579,8 @@
   ]},
 { "hdr": "713", "rax": "77D", "dbg": true, "cmd": {"22": "2B1E"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_TIRE_RR_SPD_713", "path": "Movement", "fmt": { "len": 16, "max": 1000,           "div": 10,  "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
-    {"id": "VOLKSWAGEN_TIRE_RR_SPD_V3",  "path": "Movement", "fmt": { "len": 16, "max": 1000, "mul": 9, "div": 160, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
+    {"id": "VOLKSWAGEN_TIRE_RR_SPD_713",   "path": "Movement", "fmt": { "len": 16, "max": 1000,           "div": 10,  "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "VOLKSWAGEN_TIRE_RR_SPD_V3_V2", "path": "Movement", "fmt": { "len": 16, "max": 1000, "mul": 9, "div": 160, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
   ]},
 { "hdr": "713", "rax": "77D", "fcm1": true, "dbg": true, "cmd": {"22": "2B21"}, "freq": 1,
   "signals": [
@@ -647,8 +657,9 @@
   ]},
 { "hdr": "714", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "22B8"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_ODO_MILEAGE_HR",             "path": "Trips", "fmt": { "len": 32, "max": 4294967, "div": 1000, "unit": "kilometers" }, "name": "Odometer, mileage, HR"},
-    {"id": "VOLKSWAGEN_E_TRON_TRON_ODO_MILEAGE_HR", "path": "Trips", "fmt": { "len": 32, "max": 4294967, "div": 1000, "unit": "kilometers" }, "name": "Odometer, mileage, HR", "suggestedMetric": "odometer"}
+    {"id": "VOLKSWAGEN_ODO_MILEAGE_HR",             "path": "Trips", "fmt": { "len": 32, "max": 4294967,    "div": 1000, "unit": "kilometers" }, "name": "Odometer, mileage, HR"},
+    {"id": "VOLKSWAGEN_E_TRON_TRON_ODO_MILEAGE_HR", "path": "Trips", "fmt": { "len": 32, "max": 4294967,    "div": 1000, "unit": "kilometers" }, "name": "Odometer, mileage, HR", "suggestedMetric": "odometer"},
+    {"id": "VOLKSWAGEN_714_22B8_B0_RAW",            "path": "Trips", "fmt": { "len": 32, "max": 4294967295,              "unit": "scalar"     }, "name": "Read 22B8 byte 0, raw"}
   ]},
 { "hdr": "714", "rax": "77E", "dbg": true, "cmd": {"22": "22E0"}, "freq": 1,
   "signals": [
@@ -947,7 +958,8 @@
   "signals": [
     {"id": "VOLKSWAGEN_RADIATOR_FAN_COMMANDED_DUTY", "path": "Climate", "fmt": { "len": 8,  "max": 100,    "mul": 0.4,             "unit": "percent" }, "name": "Radiator fan commanded duty"},
     {"id": "VOLKSWAGEN_CLIMATE_RAD_FAN_CMD_DUTY",    "path": "Engine",  "fmt": { "len": 8,  "max": 100,                "div": 2.5, "unit": "percent" }, "name": "Radiator fan commanded duty"},
-    {"id": "VOLKSWAGEN_HVAC_FAN_CMD",                "path": "Climate", "fmt": { "len": 16, "max": 6553.5,             "div": 10,  "unit": "percent" }, "name": "Radiator fan commanded value"}
+    {"id": "VOLKSWAGEN_HVAC_FAN_CMD",                "path": "Climate", "fmt": { "len": 16, "max": 6553.5,             "div": 10,  "unit": "percent" }, "name": "Radiator fan commanded value"},
+    {"id": "VOLKSWAGEN_RADIATOR_FAN_CMD",            "path": "Engine",  "fmt": { "len": 8,  "max": 102,    "mul": 2,   "div": 5,   "unit": "percent" }, "name": "Radiator fan, commanded duty"}
   ]},
 { "hdr": "746", "rax": "7B0", "fcm1": true, "dbg": true, "cmd": {"22": "2609"}, "freq": 1,
   "signals": [
@@ -966,13 +978,15 @@
   ]},
 { "hdr": "746", "rax": "7B0", "fcm1": true, "dbg": true, "cmd": {"22": "260C"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_FRONT_LEFT_DEFLECTOR_T", "path": "Climate", "fmt": { "len": 8, "max": 84.915,               "div": 3, "unit": "celsius" }, "name": "Front left deflector temperature"},
-    {"id": "VOLKSWAGEN_CLIMATE_FR_L_DEFL_T",    "path": "Engine",  "fmt": { "len": 8, "max": 84.915, "mul": 0.333,           "unit": "celsius" }, "name": "Front left deflector temperature"}
+    {"id": "VOLKSWAGEN_FRONT_LEFT_DEFLECTOR_T", "path": "Climate", "fmt": { "len": 8,  "max": 84.915,                               "div": 3,                "unit": "celsius" }, "name": "Front left deflector temperature"},
+    {"id": "VOLKSWAGEN_CLIMATE_FR_L_DEFL_T",    "path": "Engine",  "fmt": { "len": 8,  "max": 84.915,                 "mul": 0.333,                          "unit": "celsius" }, "name": "Front left deflector temperature"},
+    {"id": "VOLKSWAGEN_HVAC_FL_VENT_T",         "path": "Climate", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8,               "div": 10, "sign": true, "unit": "celsius" }, "name": "Front left vent temperature"}
   ]},
 { "hdr": "746", "rax": "7B0", "fcm1": true, "dbg": true, "cmd": {"22": "260D"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_FRONT_RIGHT_DEFLECTOR_T", "path": "Climate", "fmt": { "len": 8, "max": 84.915,               "div": 3, "unit": "celsius" }, "name": "Front right deflector temperature"},
-    {"id": "VOLKSWAGEN_CLIMATE_FR_R_DEFL_T",     "path": "Engine",  "fmt": { "len": 8, "max": 84.915, "mul": 0.333,           "unit": "celsius" }, "name": "Front right deflector temperature"}
+    {"id": "VOLKSWAGEN_FRONT_RIGHT_DEFLECTOR_T", "path": "Climate", "fmt": { "len": 8,  "max": 84.915,                               "div": 3,                "unit": "celsius" }, "name": "Front right deflector temperature"},
+    {"id": "VOLKSWAGEN_CLIMATE_FR_R_DEFL_T",     "path": "Engine",  "fmt": { "len": 8,  "max": 84.915,                 "mul": 0.333,                          "unit": "celsius" }, "name": "Front right deflector temperature"},
+    {"id": "VOLKSWAGEN_HVAC_FR_VENT_T",          "path": "Climate", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8,               "div": 10, "sign": true, "unit": "celsius" }, "name": "Front right vent temperature"}
   ]},
 { "hdr": "746", "rax": "7B0", "fcm1": true, "dbg": true, "cmd": {"22": "2611"}, "freq": 1,
   "signals": [
@@ -1216,7 +1230,8 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1007"}, "freq": 1,
   "signals": [
     {"id": "VOLKSWAGEN_PQ35_CAMS_START",     "path": "Engine", "fmt": { "len": 16, "max": 6553.4, "min": -6553.6,                  "div": 5, "sign": true, "unit": "degrees" }, "name": "Camshaft start position"},
-    {"id": "VOLKSWAGEN_CAM_POS_START_PHASE", "path": "Engine", "fmt": { "len": 16, "max": 719,    "min": -720,    "mul": 0.021973,           "sign": true, "unit": "degrees" }, "name": "Camshaft position, start of phase window"}
+    {"id": "VOLKSWAGEN_CAM_POS_START_PHASE", "path": "Engine", "fmt": { "len": 16, "max": 719,    "min": -720,    "mul": 0.021973,           "sign": true, "unit": "degrees" }, "name": "Camshaft position, start of phase window"},
+    {"id": "VOLKSWAGEN_7E0_1007_RAW",        "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                           "unit": "scalar"  }, "name": "Engine read 1007, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1008"}, "freq": 30,
   "signals": [
@@ -1228,7 +1243,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "03", "dbg": true, "cmd": {"22": "100C"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_PQ35_FUEL_LVL_2", "path": "Fuel", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "liters" }, "name": "Fuel level variant"}
+    {"id": "VOLKSWAGEN_PQ35_FUEL_LVL_2", "path": "Fuel", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "liters" }, "name": "Fuel level variant"},
+    {"id": "VOLKSWAGEN_7E0_100C_B0_RAW", "path": "Fuel", "fmt": { "len": 16, "max": 65535,              "unit": "scalar" }, "name": "Read 100C byte 0, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "100D"}, "freq": 0.25,
   "signals": [
@@ -1346,12 +1362,13 @@
 { "hdr": "7E0", "rax": "7E8", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "105A"}, "freq": 5,
   "signals": [
     {"id": "VOLKSWAGEN_BATTERY_V",   "path": "Battery", "fmt": { "len": 16, "max": 655340, "min": -655360, "mul": 20,            "sign": true, "unit": "millivolts" }, "name": "Battery voltage", "suggestedMetric": "starterBatteryVoltage"},
-    {"id": "VOLKSWAGEN_BAT_V_PRE19", "path": "Battery", "fmt": { "len": 16, "max": 1310,                              "div": 50,               "unit": "volts"      }, "name": "Battery voltage"},
-    {"id": "VOLKSWAGEN_BAT_V",       "path": "Battery", "fmt": { "len": 16, "max": 1310,                              "div": 50,               "unit": "volts"      }, "name": "Battery voltage", "suggestedMetric": "starterBatteryVoltage"}
+    {"id": "VOLKSWAGEN_BAT_V",       "path": "Battery", "fmt": { "len": 16, "max": 1310.7,                            "div": 50,               "unit": "volts"      }, "name": "Battery voltage"},
+    {"id": "VOLKSWAGEN_BAT_V_PRE19", "path": "Battery", "fmt": { "len": 16, "max": 1310,                              "div": 50,               "unit": "volts"      }, "name": "Battery voltage"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "03", "dbg": true, "cmd": {"22": "105C"}, "freq": 1,
   "signals": [
     {"id": "VOLKSWAGEN_PQ35_GEN_LOAD", "path": "Engine",  "fmt": { "len": 16, "max": 100,    "div": 100, "unit": "percent" }, "name": "Generator load"},
+    {"id": "VOLKSWAGEN_BRAKE_P_RAW",   "path": "Control", "fmt": { "len": 16, "max": 65535,              "unit": "scalar"  }, "name": "Brake pressure, raw"},
     {"id": "VOLKSWAGEN_BRAKE_P_V2",    "path": "Control", "fmt": { "len": 16, "max": 6553.5, "div": 10,  "unit": "bars"    }, "name": "Brake pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "105D"}, "freq": 0.25,
@@ -1535,8 +1552,8 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "10E0"}, "freq": 5,
   "signals": [
     {"id": "VOLKSWAGEN_ODO_V4",       "path": "Trips",  "fmt": { "len": 32, "max": 4000000000,                                                     "unit": "kilometers" }, "name": "Odometer",                           "suggestedMetric": "odometer"},
-    {"id": "VOLKSWAGEN_ODO_7E0_V2",   "path": "Trips",  "fmt": { "len": 32, "max": 4000000000,                              "nullmax": 2147483647, "unit": "kilometers" }, "name": "Odometer",                           "suggestedMetric": "odometer"},
     {"id": "VOLKSWAGEN_ECM_10E0_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                          "unit": "scalar"     }, "name": "Engine module 10E0, raw"},
+    {"id": "VOLKSWAGEN_ODO_7E0_V2",   "path": "Trips",  "fmt": { "len": 32, "max": 4000000000,                              "nullmax": 2147483647, "unit": "kilometers" }, "name": "Odometer",                           "suggestedMetric": "odometer"},
     {"id": "VOLKSWAGEN_10E0_RAW",     "path": "Engine", "fmt": { "len": 16, "max": 32767,      "min": -32768, "sign": true,                        "unit": "scalar"     }, "name": "Engine read 10E0, signed raw count"},
     {"id": "VOLKSWAGEN_ODO_2_2",      "path": "Trips",  "fmt": { "len": 32, "max": 4294967295,                                                     "unit": "kilometers" }, "name": "Odometer, alternative",              "suggestedMetric": "odometer"},
     {"id": "VOLKSWAGEN_ODO_2_V3",     "path": "Trips",  "fmt": { "len": 32, "max": 4294967295,                              "nullmax": 2147483647, "unit": "kilometers" }, "name": "Odometer (alternative)",             "suggestedMetric": "odometer"}
@@ -1786,7 +1803,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "1130"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_COOLANT_FAN_1_ACTIVATION", "path": "Engine", "fmt": { "len": 16, "max": 100, "mul": 100, "div": 10000, "sign": true, "unit": "percent" }, "name": "Coolant fan 1, activation"}
+    {"id": "VOLKSWAGEN_COOLANT_FAN_1_ACTIVATION", "path": "Engine", "fmt": { "len": 16, "max": 100, "mul": 100, "div": 10000, "sign": true, "unit": "percent" }, "name": "Coolant fan 1, activation"},
+    {"id": "VOLKSWAGEN_CLT_FAN_1_CMD_DUTY",       "path": "Engine", "fmt": { "len": 16, "max": 100,             "div": 100,                 "unit": "percent" }, "name": "Coolant fan 1, commanded duty"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1131"}, "freq": 1,
   "signals": [
@@ -1919,7 +1937,8 @@
   "signals": [
     {"id": "VOLKSWAGEN_PQ35_DIST_LAST_REGEN", "path": "Engine.DPF", "fmt": { "len": 32, "max": 4294967, "div": 1000, "unit": "kilometers" }, "name": "Distance since last regeneration"},
     {"id": "VOLKSWAGEN_HVBAT_SOC",            "path": "Battery",    "fmt": { "len": 8,  "max": 100,     "div": 2,    "unit": "percent"    }, "name": "High-voltage battery charge"},
-    {"id": "VOLKSWAGEN_E_TRON_HVBAT_SOC",     "path": "Battery",    "fmt": { "len": 8,  "max": 100,     "div": 2,    "unit": "percent"    }, "name": "High-voltage battery charge",      "suggestedMetric": "stateOfCharge"}
+    {"id": "VOLKSWAGEN_E_TRON_HVBAT_SOC",     "path": "Battery",    "fmt": { "len": 8,  "max": 100,     "div": 2,    "unit": "percent"    }, "name": "High-voltage battery charge",      "suggestedMetric": "stateOfCharge"},
+    {"id": "VOLKSWAGEN_7E0_1156_RAW",         "path": "Engine",     "fmt": { "len": 16, "max": 65535,                "unit": "scalar"     }, "name": "Engine read 1156, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1158"}, "freq": 1,
   "signals": [
@@ -2014,11 +2033,13 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1189"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_PQ35_CAMS_EDGE_POS_2", "path": "Engine", "fmt": { "len": 16, "max": 4063.937, "min": -32, "div": 16, "add": -32, "unit": "degrees" }, "name": "Intake camshaft signal edge position adapted edge 2"}
+    {"id": "VOLKSWAGEN_PQ35_CAMS_EDGE_POS_2", "path": "Engine", "fmt": { "len": 16, "max": 4063.937, "min": -32, "div": 16, "add": -32, "unit": "degrees" }, "name": "Intake camshaft signal edge position adapted edge 2"},
+    {"id": "VOLKSWAGEN_7E0_1189_B0_RAW",      "path": "Engine", "fmt": { "len": 16, "max": 65535,                                       "unit": "scalar"  }, "name": "Read 1189 byte 0, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "118A"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_PQ35_CAMS_EDGE_POS_3", "path": "Engine", "fmt": { "len": 16, "max": 4063.937, "min": -32, "div": 16, "add": -32, "unit": "degrees" }, "name": "Intake camshaft signal edge position adapted edge 3"}
+    {"id": "VOLKSWAGEN_PQ35_CAMS_EDGE_POS_3", "path": "Engine", "fmt": { "len": 16, "max": 4063.937, "min": -32, "div": 16, "add": -32, "unit": "degrees" }, "name": "Intake camshaft signal edge position adapted edge 3"},
+    {"id": "VOLKSWAGEN_7E0_118A_B0_RAW",      "path": "Engine", "fmt": { "len": 16, "max": 65535,                                       "unit": "scalar"  }, "name": "Read 118A byte 0, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "118B"}, "freq": 1,
   "signals": [
@@ -2106,18 +2127,20 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "11BD"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_EOT_ECM",           "path": "Engine", "fmt": { "len": 16, "max": 6280.4,  "min": -273.1,   "div": 10,   "add": -273.1,               "nullmin": -60, "nullmax": 150, "unit": "celsius"     }, "name": "Engine oil temperature",      "suggestedMetric": "engineOilTemperature"},
+    {"id": "VOLKSWAGEN_EOT_ECM",           "path": "Engine", "fmt": { "len": 16, "max": 6280.4,  "min": -273.1,   "div": 10,   "add": -273.1,               "nullmin": -60, "nullmax": 150, "unit": "celsius"     }, "name": "Engine oil temperature",           "suggestedMetric": "engineOilTemperature"},
     {"id": "VOLKSWAGEN_OIL_LEVEL_WARN",    "path": "Fluids", "fmt": { "len": 16, "max": 26.2,                     "div": 2500,                                                              "unit": "centimeters" }, "name": "Oil level warning threshold"},
     {"id": "VOLKSWAGEN_ECM_11BD_RAW",      "path": "Engine", "fmt": { "len": 8,  "max": 255,                                                                                                "unit": "scalar"      }, "name": "Engine module 11BD, raw"},
+    {"id": "VOLKSWAGEN_11BD_RAW",          "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                                                              "unit": "scalar"      }, "name": "Engine controller read 11BD, raw"},
     {"id": "VOLKSWAGEN_PQ35_OIL_LVL_CRIT", "path": "Engine", "fmt": { "len": 16, "max": 131.068, "min": -131.072, "div": 250,                 "sign": true,                                 "unit": "millimeters" }, "name": "Critical engine oil level"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "11BE"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_PQ35_OIL_T_2", "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768,                             "sign": true, "unit": "celsius" }, "name": "Oil temperature variant"},
-    {"id": "VOLKSWAGEN_PQ46_OIL_T_2", "path": "Engine", "fmt": { "len": 16, "max": 6280,  "min": -273.15, "div": 10, "add": -273.15,               "unit": "celsius" }, "name": "Oil temperature variant",            "suggestedMetric": "engineOilTemperature"},
-    {"id": "VOLKSWAGEN_ECM_11BE_RAW", "path": "Engine", "fmt": { "len": 8,  "max": 255,                                                            "unit": "scalar"  }, "name": "Engine module 11BE, raw"},
-    {"id": "VOLKSWAGEN_EOT_V2",       "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                          "unit": "scalar"  }, "name": "Engine oil temperature",             "description": "Scaling is unknown, needs further validation."},
-    {"id": "VOLKSWAGEN_11BE_RAW",     "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768,                             "sign": true, "unit": "scalar"  }, "name": "Engine read 11BE, signed raw count"}
+    {"id": "VOLKSWAGEN_PQ35_OIL_T_2", "path": "Engine", "fmt": { "len": 16, "max": 32767,  "min": -32768,                             "sign": true, "unit": "celsius" }, "name": "Oil temperature variant"},
+    {"id": "VOLKSWAGEN_PQ46_OIL_T_2", "path": "Engine", "fmt": { "len": 16, "max": 6280,   "min": -273.15, "div": 10, "add": -273.15,               "unit": "celsius" }, "name": "Oil temperature variant",            "suggestedMetric": "engineOilTemperature"},
+    {"id": "VOLKSWAGEN_ECM_11BE_RAW", "path": "Engine", "fmt": { "len": 8,  "max": 255,                                                             "unit": "scalar"  }, "name": "Engine module 11BE, raw"},
+    {"id": "VOLKSWAGEN_EOT_V2",       "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                           "unit": "scalar"  }, "name": "Engine oil temperature",             "description": "Scaling is unknown, needs further validation."},
+    {"id": "VOLKSWAGEN_11BE_RAW",     "path": "Engine", "fmt": { "len": 16, "max": 32767,  "min": -32768,                             "sign": true, "unit": "scalar"  }, "name": "Engine read 11BE, signed raw count"},
+    {"id": "VOLKSWAGEN_EOT_2",        "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1,  "div": 10, "add": -273.1,                "unit": "celsius" }, "name": "Engine oil temperature 2"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "11BF"}, "freq": 1,
   "signals": [
@@ -2223,8 +2246,9 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "11F1"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_PQ35_TRANS_IN_SPD", "path": "Movement", "fmt": { "len": 16, "max": 16383.5, "min": -16384, "div": 2, "sign": true,                   "unit": "rpm" }, "name": "Transmission input shaft speed"},
-    {"id": "VOLKSWAGEN_TRANS_IN_SPD",      "path": "Movement", "fmt": { "len": 16, "max": 10000,   "min": -16384, "div": 2, "sign": true, "nullmax": 10000, "unit": "rpm" }, "name": "Transmission input shaft speed"}
+    {"id": "VOLKSWAGEN_PQ35_TRANS_IN_SPD",     "path": "Movement", "fmt": { "len": 16, "max": 16383.5, "min": -16384, "div": 2, "sign": true,                   "unit": "rpm"    }, "name": "Transmission input shaft speed"},
+    {"id": "VOLKSWAGEN_PQ35_TRANS_IN_SPD_RAW", "path": "Movement", "fmt": { "len": 16, "max": 65535,                                                            "unit": "scalar" }, "name": "Transmission input shaft speed, raw"},
+    {"id": "VOLKSWAGEN_TRANS_IN_SPD",          "path": "Movement", "fmt": { "len": 16, "max": 10000,   "min": -16384, "div": 2, "sign": true, "nullmax": 10000, "unit": "rpm"    }, "name": "Transmission input shaft speed"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "11F2"}, "freq": 1,
   "signals": [
@@ -2362,7 +2386,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "1272"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_REAR_CAT_CONV_T_MAIN_CAT_CONV_MODEL_VALUE", "path": "Engine", "fmt": { "len": 16, "max": 3003.6, "min": -3549.9, "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Rear cat converter temperature, main catalytic converter model value"}
+    {"id": "VOLKSWAGEN_REAR_CAT_CONV_T_MAIN_CAT_CONV_MODEL_VALUE", "path": "Engine", "fmt": { "len": 16, "max": 3003.6, "min": -3549.9, "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Rear cat converter temperature, main catalytic converter model value"},
+    {"id": "VOLKSWAGEN_EGT_AFTER_CAT_RAW",                         "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                          "unit": "scalar"  }, "name": "EGT after catalyst, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "127B"}, "freq": 1,
   "signals": [
@@ -2458,7 +2483,8 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "133B"}, "freq": 0.25,
   "signals": [
     {"id": "VOLKSWAGEN_PQ35_CAMS_SPD", "path": "Movement", "fmt": { "len": 16, "max": 9830.1, "min": -9830.4, "mul": 0.3,            "sign": true, "unit": "rpm"     }, "name": "Camshaft speed"},
-    {"id": "VOLKSWAGEN_CAM_SPD_V3",    "path": "Movement", "fmt": { "len": 16, "max": 9830,   "min": -9830,   "mul": 3,   "div": 10, "sign": true, "unit": "percent" }, "name": "Camshaft speed"}
+    {"id": "VOLKSWAGEN_CAM_SPD_V3",    "path": "Movement", "fmt": { "len": 16, "max": 9830,   "min": -9830,   "mul": 3,   "div": 10, "sign": true, "unit": "percent" }, "name": "Camshaft speed"},
+    {"id": "VOLKSWAGEN_7E0_133B_RAW",  "path": "Engine",   "fmt": { "len": 16, "max": 65535,                                                       "unit": "scalar"  }, "name": "Engine read 133B, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "133F"}, "freq": 0.25,
   "signals": [
@@ -2466,7 +2492,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1340"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_TQ_INCREASE_REQ_ESP", "path": "Engine", "fmt": { "len": 32, "max": 214748364, "min": -214748364, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Torque increase request from ESP"}
+    {"id": "VOLKSWAGEN_TQ_INCREASE_REQ_ESP",     "path": "Engine", "fmt": { "len": 32, "max": 214748364,  "min": -214748364, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Torque increase request from ESP"},
+    {"id": "VOLKSWAGEN_TQ_INCREASE_REQ_ESP_RAW", "path": "Engine", "fmt": { "len": 32, "max": 4294967295,                                             "unit": "scalar"       }, "name": "Torque increase request from ESP, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1341"}, "freq": 1,
   "signals": [
@@ -2694,7 +2721,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1460"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_DPF_DIST_SINCE_REGEN_2", "path": "Trips", "fmt": { "len": 32, "max": 4294967, "div": 1000, "unit": "kilometers" }, "name": "Diesel particulate filter distance since last regeneration, bank 2"}
+    {"id": "VOLKSWAGEN_DPF_DIST_SINCE_REGEN_2", "path": "Trips", "fmt": { "len": 32, "max": 4294967,    "div": 1000, "unit": "kilometers" }, "name": "Diesel particulate filter distance since last regeneration, bank 2"},
+    {"id": "VOLKSWAGEN_7E0_1460_B0_RAW",        "path": "Trips", "fmt": { "len": 32, "max": 4294967295,              "unit": "scalar"     }, "name": "Read 1460 byte 0, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1461"}, "freq": 1,
   "signals": [
@@ -2702,7 +2730,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1464"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_DPF_TIME_SINCE_REGEN_H_2", "path": "Engine", "fmt": { "len": 32, "max": 1193046, "div": 3600, "unit": "unknown" }, "name": "Diesel particulate filter time since last regeneration, h, bank 2"}
+    {"id": "VOLKSWAGEN_DPF_TIME_SINCE_REGEN_H_2", "path": "Engine", "fmt": { "len": 32, "max": 1193046,    "div": 3600, "unit": "unknown" }, "name": "Diesel particulate filter time since last regeneration, h, bank 2"},
+    {"id": "VOLKSWAGEN_7E0_1464_B0_RAW",          "path": "Engine", "fmt": { "len": 32, "max": 4294967295,              "unit": "scalar"  }, "name": "Read 1464 byte 0, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "146D"}, "freq": 300,
   "signals": [
@@ -2820,7 +2849,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "14A1"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_RATED_DRIVE_TQ", "path": "Engine", "fmt": { "len": 32, "max": 214748364, "min": -214748364, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Rated drive torque"}
+    {"id": "VOLKSWAGEN_RATED_DRIVE_TQ",  "path": "Engine", "fmt": { "len": 32, "max": 214748364,  "min": -214748364, "div": 10, "sign": true, "unit": "newtonMeters" }, "name": "Rated drive torque"},
+    {"id": "VOLKSWAGEN_7E0_14A1_B0_RAW", "path": "Engine", "fmt": { "len": 32, "max": 4294967295,                                             "unit": "scalar"       }, "name": "Read 14A1 byte 0, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "14B4"}, "freq": 1,
   "signals": [
@@ -2992,12 +3022,14 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "15B7"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_ENG_OIL_SUMP_T", "path": "Engine", "fmt": { "len": 16, "max": 11336.3, "min": -460, "mul": 9, "div": 50, "add": -460,   "unit": "fahrenheit" }, "name": "Engine oil sump temperature"},
-    {"id": "VOLKSWAGEN_OIL_SUMP_T",     "path": "Engine", "fmt": { "len": 16, "max": 6280,    "min": -273,           "div": 10, "add": -273.1, "unit": "celsius"    }, "name": "Oil sump temperature"}
+    {"id": "VOLKSWAGEN_ENG_OIL_SUMP_T",     "path": "Engine", "fmt": { "len": 16, "max": 11336.3, "min": -460, "mul": 9, "div": 50, "add": -460,   "unit": "fahrenheit" }, "name": "Engine oil sump temperature"},
+    {"id": "VOLKSWAGEN_ENG_OIL_SUMP_T_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                    "unit": "scalar"     }, "name": "Engine oil sump temperature, raw"},
+    {"id": "VOLKSWAGEN_OIL_SUMP_T",         "path": "Engine", "fmt": { "len": 16, "max": 6280,    "min": -273,           "div": 10, "add": -273.1, "unit": "celsius"    }, "name": "Oil sump temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "03", "dbg": true, "cmd": {"22": "15B8"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_OIL_LEVEL_LAST", "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "unknown" }, "name": "Diesel particulate filter differential pressure, dynamic offset"}
+    {"id": "VOLKSWAGEN_OIL_LEVEL_LAST",          "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768,             "sign": true, "unit": "unknown"     }, "name": "Diesel particulate filter differential pressure, dynamic offset"},
+    {"id": "VOLKSWAGEN_OIL_LEVEL_LAST_7E0_15B8", "path": "Engine", "fmt": { "len": 16, "max": 262,                  "div": 250,               "unit": "millimeters" }, "name": "Oil level, last dynamic value"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "15B9"}, "freq": 1,
   "signals": [
@@ -3038,7 +3070,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "15CF"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_LONGTITUDINAL_ACCELERATION_RAW_VALUE", "path": "Movement", "fmt": { "len": 16, "max": 32.767, "min": -32.768, "mul": 10, "div": 10000, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration, raw"}
+    {"id": "VOLKSWAGEN_LONGTITUDINAL_ACCELERATION_RAW_VALUE", "path": "Movement", "fmt": { "len": 16, "max": 32.767, "min": -32.768, "mul": 10, "div": 10000, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration, raw"},
+    {"id": "VOLKSWAGEN_LONGITUDINAL_ACCEL",                   "path": "Movement", "fmt": { "len": 16, "max": 32.767, "min": -32.768,            "div": 1000,  "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration, raw value"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "15D0"}, "freq": 1,
   "signals": [
@@ -3046,7 +3079,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "15D1"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_VEHICLE_LATERAL_ACCELERATION_RAW_VALUE", "path": "Movement", "fmt": { "len": 16, "max": 327.67, "min": -327.68, "mul": 100, "div": 10000, "sign": true, "unit": "gravity" }, "name": "Vehicle lateral acceleration, raw value"}
+    {"id": "VOLKSWAGEN_VEHICLE_LATERAL_ACCELERATION_RAW_VALUE", "path": "Movement", "fmt": { "len": 16, "max": 327.67, "min": -327.68, "mul": 100, "div": 10000, "sign": true, "unit": "gravity"                }, "name": "Vehicle lateral acceleration, raw value"},
+    {"id": "VOLKSWAGEN_LATERAL_ACCEL_RAW",                      "path": "Movement", "fmt": { "len": 16, "max": 327.67, "min": -327.68,             "div": 100,   "sign": true, "unit": "metersPerSecondSquared" }, "name": "Lateral acceleration, raw value"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "15D4"}, "freq": 1,
   "signals": [
@@ -3076,8 +3110,8 @@
 { "hdr": "7E0", "rax": "7E8", "din": "03", "dbg": true, "cmd": {"22": "1628"}, "freq": 5,
   "signals": [
     {"id": "VOLKSWAGEN_PQ35_INTERCOOLER_AIR_OUTPUT_T", "path": "Engine", "fmt": { "len": 16, "max": 6280.4, "min": -273.1, "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Intercooler air output temperature"},
-    {"id": "VOLKSWAGEN_INTERCOOLER_AIR_T",             "path": "Engine", "fmt": { "len": 16, "max": 6280,   "min": -273,   "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Intercooler air output temperature"},
-    {"id": "VOLKSWAGEN_INTERCOOLER_AIR_T_RAW",         "path": "Engine", "fmt": { "len": 8,  "max": 255,                                             "unit": "scalar"  }, "name": "Intercooler air temperature, raw count"}
+    {"id": "VOLKSWAGEN_INTERCOOLER_AIR_T_RAW",         "path": "Engine", "fmt": { "len": 8,  "max": 255,                                             "unit": "scalar"  }, "name": "Intercooler air temperature, raw count"},
+    {"id": "VOLKSWAGEN_INTERCOOLER_AIR_T",             "path": "Engine", "fmt": { "len": 16, "max": 6280,   "min": -273,   "div": 10, "add": -273.1, "unit": "celsius" }, "name": "Intercooler air output temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "162D"}, "freq": 5,
   "signals": [
@@ -3099,7 +3133,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1633"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_LONGITUDINAL_ACCEL", "path": "Movement", "fmt": { "len": 16, "max": 32.767, "min": -32.768, "div": 1000, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration", "suggestedMetric": "longitudinalAcceleration"}
+    {"id": "VOLKSWAGEN_LONGITUDINAL_ACCEL_V2", "path": "Movement", "fmt": { "len": 16, "max": 32.767, "min": -32.768, "div": 1000, "sign": true, "unit": "metersPerSecondSquared" }, "name": "Longitudinal acceleration", "suggestedMetric": "longitudinalAcceleration"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "din": "03", "dbg": true, "cmd": {"22": "163B"}, "freq": 1,
   "signals": [
@@ -4935,20 +4969,22 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1002"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_TIRE_FL_SPD_V3_V2", "path": "Movement", "fmt": { "len": 16, "max": 255,    "div": 10,                  "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
-    {"id": "VOLKSWAGEN_TIRE_FL_SPD_V2",    "path": "Movement", "fmt": { "len": 16, "max": 255,    "div": 10,  "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
-    {"id": "VOLKSWAGEN_TIRE_FL_SPD_7E1",   "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100,                 "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
+    {"id": "VOLKSWAGEN_TCM_1002_RAW",    "path": "Transmission", "fmt": { "len": 16, "max": 65535,                              "unit": "scalar"            }, "name": "Transmission read 1002, raw"},
+    {"id": "VOLKSWAGEN_TIRE_FL_SPD_V3",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,                  "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "VOLKSWAGEN_TIRE_FL_SPD_V2",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,  "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Front left wheel speed"},
+    {"id": "VOLKSWAGEN_TIRE_FL_SPD_7E1", "path": "Movement",     "fmt": { "len": 16, "max": 655.35, "div": 100,                 "unit": "kilometersPerHour" }, "name": "Front left wheel speed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1003"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_TIRE_RR_SPD_V3_V2", "path": "Movement", "fmt": { "len": 16, "max": 255,    "div": 10,                  "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
-    {"id": "VOLKSWAGEN_TIRE_RR_SPD_V2",    "path": "Movement", "fmt": { "len": 16, "max": 255,    "div": 10,  "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
-    {"id": "VOLKSWAGEN_TIRE_RR_SPD_7E1",   "path": "Movement", "fmt": { "len": 16, "max": 655.35, "div": 100,                 "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
+    {"id": "VOLKSWAGEN_TCM_1003_RAW",    "path": "Transmission", "fmt": { "len": 16, "max": 65535,                              "unit": "scalar"            }, "name": "Transmission read 1003, raw"},
+    {"id": "VOLKSWAGEN_TIRE_RR_SPD_V3",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,                  "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "VOLKSWAGEN_TIRE_RR_SPD_V2",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,  "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"},
+    {"id": "VOLKSWAGEN_TIRE_RR_SPD_7E1", "path": "Movement",     "fmt": { "len": 16, "max": 655.35, "div": 100,                 "unit": "kilometersPerHour" }, "name": "Rear right wheel speed"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1004"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_TIRE_RL_SPD_V3",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,                  "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
     {"id": "VOLKSWAGEN_TCM_1004_RAW",    "path": "Transmission", "fmt": { "len": 16, "max": 65535,                              "unit": "scalar"            }, "name": "Transmission value 1004, raw"},
+    {"id": "VOLKSWAGEN_TIRE_RL_SPD_V3",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,                  "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
     {"id": "VOLKSWAGEN_TIRE_RL_SPD_V2",  "path": "Movement",     "fmt": { "len": 16, "max": 255,    "div": 10,  "nullmax": 255, "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"},
     {"id": "VOLKSWAGEN_TIRE_RL_SPD_7E1", "path": "Movement",     "fmt": { "len": 16, "max": 655.35, "div": 100,                 "unit": "kilometersPerHour" }, "name": "Rear left wheel speed"}
   ]},
@@ -5011,7 +5047,8 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "101A"}, "freq": 30,
   "signals": [
-    {"id": "VOLKSWAGEN_PQ35_ODO_3",    "path": "Trips", "fmt": { "len": 24, "blsb": true,    "max": 16777215,                      "unit": "kilometers" },                             "name": "Odometer #3", "suggestedMetric": "odometer"},
+    {"id": "VOLKSWAGEN_ODO_101A",      "path": "Trips", "fmt": { "len": 24, "blsb": true,    "max": 16777215,                      "unit": "kilometers" },                             "name": "Odometer #3", "suggestedMetric": "odometer"},
+    {"id": "VOLKSWAGEN_PQ35_ODO_3",    "path": "Trips", "fmt": { "len": 24, "blsb": true,    "max": 16777215,                      "unit": "kilometers" },                             "name": "Odometer #3"},
     {"id": "VOLKSWAGEN_ODO_MILEAGE_2", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                  "unit": "kilometers" },                   "name": "Odometer, mileage 2"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1021"}, "freq": 0.25,
@@ -5049,7 +5086,8 @@
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "102A"}, "freq": 5,
   "signals": [
     {"id": "VOLKSWAGEN_CLU_CENTER_CENTRAL_T",    "path": "Engine", "fmt": { "len": 16, "blsb": true, "max": 32767, "min": -32768,            "sign": true,                     "unit": "celsius" },                                                             "name": "Clutch center central plate temperature"},
-    {"id": "VOLKSWAGEN_CURRENT_N443_P_CTRL_7_P", "path": "Engine", "fmt": { "len": 16, "max": 6553,                               "div": 10,               "unit": "milliamps" },                "name": "Current N443 pressure control valve 7 main pressure"}
+    {"id": "VOLKSWAGEN_CURRENT_N443_P_CTRL_7_P", "path": "Engine", "fmt": { "len": 16, "max": 6553,                               "div": 10,               "unit": "milliamps" },                "name": "Current N443 pressure control valve 7 main pressure"},
+    {"id": "VOLKSWAGEN_7E1_102A_B0_RAW",         "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                       "unit": "scalar"    },                "name": "Read 102A byte 0, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "102B"}, "freq": 5,
   "signals": [
@@ -5138,8 +5176,9 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1064"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_ANALYSIS_CLU_1_MAX_T", "path": "Engine", "fmt": { "len": 16, "blsb": true, "max": 32767,  "min": -32768,               "sign": true,                        "unit": "celsius" },                                 "name": "Analysis, clutch 1, maximum temperature"},
-    {"id": "VOLKSWAGEN_DES_TQ_FILTERED",      "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768,                "sign": true,               "unit": "newtonMeters" },                "name": "Desired torque filtered"}
+    {"id": "VOLKSWAGEN_ANALYSIS_CLU_1_MAX_T",     "path": "Engine", "fmt": { "len": 16, "blsb": true, "max": 32767,  "min": -32768,               "sign": true,                        "unit": "celsius" },                                                      "name": "Analysis, clutch 1, maximum temperature"},
+    {"id": "VOLKSWAGEN_DES_TQ_FILTERED",          "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768,                "sign": true,               "unit": "newtonMeters" },                "name": "Desired torque filtered"},
+    {"id": "VOLKSWAGEN_ANALYSIS_CLU_1_MAX_T_RAW", "path": "Engine", "fmt": { "len": 16, "max": 65535,                                                           "unit": "scalar"       },                "name": "Analysis, clutch 1, maximum temperature, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "1065"}, "freq": 5,
   "signals": [
@@ -5743,6 +5782,7 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "210F"}, "freq": 0.25,
   "signals": [
+    {"id": "VOLKSWAGEN_GEAR_RAW",       "path": "Transmission", "fmt": { "len": 8, "max": 255,                       "unit": "scalar" }, "name": "Gear, raw"},
     {"id": "VOLKSWAGEN_MQB_TCM_I_GEAR", "path": "Transmission", "fmt": { "len": 8, "max": 253, "min": -2, "add": -2, "unit": "scalar" }, "name": "Current gear", "suggestedMetric": "gear"},
     {"id": "VOLKSWAGEN_GEAR", "path": "Transmission", "name": "Current gear", "description": "The automatic transmission gear.", "suggestedMetric": "gear", "fmt": {"len": 8, "map": {
           "1":  { "description": "Reverse",      "value": "REVERSE" },
@@ -5829,7 +5869,8 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "3803"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_MQB_TCM_BRAKE_P", "path": "Control", "fmt": { "len": 16, "blsb": true, "max": 327.67, "min": -327.68, "div": 100, "sign": true, "unit": "bars" }, "name": "Brake pressure"}
+    {"id": "VOLKSWAGEN_MQB_TCM_BRAKE_P",     "path": "Control", "fmt": { "len": 16, "blsb": true, "max": 327.67, "min": -327.68, "div": 100, "sign": true,                  "unit": "bars" },                             "name": "Brake pressure"},
+    {"id": "VOLKSWAGEN_MQB_TCM_BRAKE_P_RAW", "path": "Control", "fmt": { "len": 16, "max": 65535,                                                          "unit": "scalar" },             "name": "Brake pressure, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "380A"}, "freq": 0.25,
   "signals": [
@@ -5949,10 +5990,11 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "3841"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_ODO_V1",        "path": "Trips", "fmt": { "len": 32, "max": 429496729.5,                    "div": 10, "unit": "kilometers" },                   "name": "Odometer",            "suggestedMetric": "odometer"},
-    {"id": "VOLKSWAGEN_MQB_TCM_ODO",   "path": "Trips", "fmt": { "len": 32, "max": 429496729.5,                    "div": 10, "unit": "kilometers" },                   "name": "Odometer"},
-    {"id": "VOLKSWAGEN_ODO_MILEAGE_1", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                  "unit": "kilometers" },                   "name": "Odometer, mileage 1"},
-    {"id": "VOLKSWAGEN_ODO_TCM_1",     "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 4294967295,                                 "unit": "kilometers" },                             "name": "Odometer (TCM #1)",   "suggestedMetric": "odometer"}
+    {"id": "VOLKSWAGEN_ODO_V1",        "path": "Trips", "fmt": { "len": 32, "max": 429496729.5,                     "div": 10,            "unit": "kilometers" },                   "name": "Odometer",            "suggestedMetric": "odometer"},
+    {"id": "VOLKSWAGEN_MQB_TCM_ODO",   "path": "Trips", "fmt": { "len": 32, "max": 429496729.5,                     "div": 10,            "unit": "kilometers" },                   "name": "Odometer"},
+    {"id": "VOLKSWAGEN_ODO_TCM",       "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 429496729.5,            "div": 10,                      "unit": "kilometers" },                             "name": "Transmission odometer", "suggestedMetric": "odometer"},
+    {"id": "VOLKSWAGEN_ODO_MILEAGE_1", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                              "unit": "kilometers" },                   "name": "Odometer, mileage 1"},
+    {"id": "VOLKSWAGEN_ODO_TCM_1",     "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 4294967295,                                             "unit": "kilometers" },                             "name": "Odometer (TCM #1)",     "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "3852"}, "freq": 0.25,
   "signals": [
@@ -7175,7 +7217,7 @@
   "signals": [
     {"id": "VOLKSWAGEN_BMS_CELL_V_SUM", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "Cell voltage sum"},
     {"id": "VOLKSWAGEN_HVBAT_VOLTS",    "path": "Battery", "fmt": { "len": 16, "max": 1000,   "div": 4,  "unit": "volts" }, "name": "HV battery voltage"},
-    {"id": "VOLKSWAGEN_HVBAT_V",        "path": "Battery", "fmt": { "len": 16, "max": 1000,   "div": 4,  "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
+    {"id": "VOLKSWAGEN_HVBAT_V_V2",     "path": "Battery", "fmt": { "len": 16, "max": 1000,   "div": 4,  "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "1E3C"}, "freq": 30,
   "signals": [
@@ -7970,7 +8012,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "101C"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_GENERATOR_LOAD_SIG_V2", "path": "Engine", "fmt": { "len": 16, "max": 100, "div": 100, "sign": true, "unit": "percent" }, "name": "Generator load signal"}
+    {"id": "VOLKSWAGEN_GENERATOR_LOAD_SIG_V3", "path": "Engine", "fmt": { "len": 16, "max": 100, "div": 100, "sign": true, "unit": "percent" }, "name": "Generator load signal"}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "105A"}, "freq": 1,
   "signals": [
@@ -8002,7 +8044,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "10E5"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_IGNITION_TIMING_ANGLE_RETARD_C4_V2", "path": "Engine", "fmt": { "len": 16, "max": 24575.25, "min": -24576, "mul": 75, "div": 100, "sign": true, "unit": "degrees" }, "name": "Ignition timing angle retard, cylinder 4"}
+    {"id": "VOLKSWAGEN_IGNITION_TIMING_ANGLE_RETARD_C4_V3", "path": "Engine", "fmt": { "len": 16, "max": 24575.25, "min": -24576, "mul": 75, "div": 100, "sign": true, "unit": "degrees" }, "name": "Ignition timing angle retard, cylinder 4"}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "1124"}, "freq": 0.25,
   "signals": [
@@ -8030,19 +8072,19 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "120E"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_KNOCK_SNS_C1_V_MS_V2", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 1 "}
+    {"id": "VOLKSWAGEN_KNOCK_SNS_C1_V_MS_V3", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 1 "}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "120F"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_KNOCK_SNS_C3_V_MS_V2", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 3 "}
+    {"id": "VOLKSWAGEN_KNOCK_SNS_C3_V_MS_V3", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 3 "}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "1210"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_KNOCK_SNS_C4_V_MS_V2", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 4 "}
+    {"id": "VOLKSWAGEN_KNOCK_SNS_C4_V_MS_V3", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 4 "}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "1211"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_KNOCK_SNS_C2_V_MS_V2", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 2 "}
+    {"id": "VOLKSWAGEN_KNOCK_SNS_C2_V_MS_V3", "path": "Engine", "fmt": { "len": 32, "max": 3276, "mul": 0.0076294, "div": 10000, "unit": "scalar" }, "name": "Knock sensor, cylinder 2 "}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "1272"}, "freq": 5,
   "signals": [
@@ -8066,7 +8108,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "13A0"}, "freq": 5,
   "signals": [
-    {"id": "VOLKSWAGEN_COOLANT_T_MODELED_VALUE_V2", "path": "Engine", "fmt": { "len": 16, "max": 3003.6, "min": -3549.9, "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Coolant temperature modeled value"}
+    {"id": "VOLKSWAGEN_COOLANT_T_MODELED_VALUE_V3", "path": "Engine", "fmt": { "len": 16, "max": 3003.6, "min": -3549.9, "div": 10, "add": -273.1, "sign": true, "unit": "celsius" }, "name": "Coolant temperature modeled value"}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "149E"}, "freq": 5,
   "signals": [
@@ -8098,7 +8140,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "16F3"}, "freq": 0.25,
   "signals": [
-    {"id": "VOLKSWAGEN_CRANKSHAFT_VSS_V2", "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Crankshaft speed"}
+    {"id": "VOLKSWAGEN_CRANKSHAFT_VSS_V3", "path": "Movement", "fmt": { "len": 16, "max": 32767.5, "div": 2, "unit": "rpm" }, "name": "Crankshaft speed"}
   ]},
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "tst": "76", "dbg": true, "cmd": {"22": "2005"}, "freq": 1,
   "signals": [
@@ -8180,6 +8222,10 @@
 { "hdr": "FC00", "rax": "FE0076", "pri": "17", "tst": "76", "dbg": true, "cmd": {"22": "4675"}, "freq": 1,
   "signals": [
     {"id": "VOLKSWAGEN_HVBAT_V_TRAC", "path": "Battery", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8, "div": 10, "sign": true, "unit": "volts" }, "name": "Battery voltage, traction mode"}
+  ]},
+{ "hdr": "FC00", "rax": "FE0076", "pri": "17", "tst": "76", "fcm1": true, "dbg": true, "cmd": {"22": "F817"}, "freq": 30,
+  "signals": [
+    {"id": "VOLKSWAGEN_LIFETIME_DIST", "path": "Trips", "fmt": {"bix": 40, "len": 32, "max": 429496729.3999999762, "div": 10, "nullmax": 429496729.3999999762, "unit": "kilometers" }, "name": "Lifetime distance, on-board consumption record"}
   ]},
 { "hdr": "FC00", "rax": "FE0077", "pri": "17", "fcm1": true, "dbg": true, "cmd": {"22": "203F"}, "freq": 1,
   "signals": [
@@ -8336,6 +8382,13 @@
     {"id": "VOLKSWAGEN_HVBAT_CELL_SOC_MIN",    "path": "Battery", "fmt": {           "len": 16, "max": 100,   "div": 100, "unit": "percent" }, "name": "Battery cell soc, minimum"},
     {"id": "VOLKSWAGEN_HVBAT_CELL_SOC_MIN_ID", "path": "Battery", "fmt": {"bix": 16, "len": 16, "max": 65535,             "unit": "scalar"  }, "name": "Battery cell soc min, ID"}
   ]},
+{ "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "fcm1": true, "dbg": true, "cmd": {"22": "1E32"}, "freq": 1,
+  "signals": [
+    {"id": "VOLKSWAGEN_TOT_ACCUMULATED_CHG",      "path": "Battery", "fmt": {           "len": 32, "max": 3909373, "min": -3909373, "mul": 0.0018204441,                      "sign": true, "unit": "ampereHours"   }, "name": "Total accumulated charge, ah"},
+    {"id": "VOLKSWAGEN_TOT_ACCUMULATED_DCHG",     "path": "Battery", "fmt": {"bix": 32, "len": 32, "max": 3909373, "min": -3909373, "mul": 0.0018204441,                      "sign": true, "unit": "ampereHours"   }, "name": "Total accumulated discharge, ah"},
+    {"id": "VOLKSWAGEN_TOT_ACCUMULATED_CHG_KWH",  "path": "Battery", "fmt": {"bix": 64, "len": 32, "max": 250199,  "min": -250199,  "mul": 58254199,     "div": 500000000000, "sign": true, "unit": "kilowattHours" }, "name": "Total accumulated charge, kwh"},
+    {"id": "VOLKSWAGEN_TOT_ACCUMULATED_DCHG_KWH", "path": "Battery", "fmt": {"bix": 96, "len": 32, "max": 250199,  "min": -250199,  "mul": 58254199,     "div": 500000000000, "sign": true, "unit": "kilowattHours" }, "name": "Total accumulated discharge, kwh"}
+  ]},
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "1E33"}, "freq": 1,
   "signals": [
     {"id": "VOLKSWAGEN_HVBAT_CELL_V_MAX",         "path": "Battery", "fmt": {           "len": 16, "max": 15.9997, "div": 4096,  "unit": "volts"  }, "name": "HV battery cell voltage, maximum"},
@@ -8366,11 +8419,16 @@
   ]},
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "1E3B"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_DC_BATTERY_V", "path": "Battery", "fmt": { "len": 16, "max": 16383.75, "div": 4, "unit": "volts" }, "name": "DC battery voltage", "suggestedMetric": "starterBatteryVoltage"}
+    {"id": "VOLKSWAGEN_DC_BATTERY_V", "path": "Battery", "fmt": { "len": 16, "max": 16383.75,  "div": 4,  "unit": "volts" }, "name": "DC battery voltage", "suggestedMetric": "starterBatteryVoltage"},
+    {"id": "VOLKSWAGEN_HVBAT_V",      "path": "Battery", "fmt": { "len": 16, "max": 4095.9375, "div": 16, "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "starterBatteryVoltage"}
   ]},
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "1E3C"}, "freq": 1,
   "signals": [
     {"id": "VOLKSWAGEN_HVBAT_V_CELLS_SUM", "path": "Battery", "fmt": { "len": 32, "max": 524287.9997, "min": -524288, "div": 4096, "sign": true, "unit": "volts" }, "name": "Battery voltage, sum of all cells"}
+  ]},
+{ "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "fcm1": true, "dbg": true, "cmd": {"22": "1E3D"}, "freq": 1,
+  "signals": [
+    {"id": "VOLKSWAGEN_DC_BAT_CURRENT", "path": "Battery", "fmt": { "len": 32, "max": 1500, "min": -42948172, "mul": -1, "div": 100, "add": 1500, "unit": "amps" }, "name": "DC battery current"}
   ]},
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "1E3E"}, "freq": 1,
   "signals": [
