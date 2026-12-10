@@ -1584,7 +1584,8 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "10E6"}, "freq": 1,
   "signals": [
     {"id": "VOLKSWAGEN_KNOCK_RETARD_2", "path": "Engine", "fmt": { "len": 8, "max": 95.25, "min": -96, "mul": 3, "div": 4,             "sign": true, "unit": "degrees" }, "name": "Knock retard 2"},
-    {"id": "VOLKSWAGEN_EOT_V2",         "path": "Engine", "fmt": { "len": 8, "max": 195,   "min": -60,                     "add": -60,               "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+    {"id": "VOLKSWAGEN_EOT_V2",         "path": "Engine", "fmt": { "len": 8, "max": 195,   "min": -60,                     "add": -60,               "unit": "celsius" }, "name": "Engine oil temperature"},
+    {"id": "VOLKSWAGEN_EOT_7E0_V2",     "path": "Engine", "fmt": { "len": 8, "max": 195,   "min": -60,                     "add": -60,               "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "10E7"}, "freq": 1,
   "signals": [
@@ -5993,10 +5994,10 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "3841"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_ODO_V1",        "path": "Trips", "fmt": { "len": 32, "max": 429496729.5,                     "div": 10,            "unit": "kilometers" },                   "name": "Odometer",            "suggestedMetric": "odometer"},
-    {"id": "VOLKSWAGEN_ODO_TCM",       "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 429496729.5,            "div": 10,                      "unit": "kilometers" },                             "name": "Transmission odometer", "suggestedMetric": "odometer"},
+    {"id": "VOLKSWAGEN_ODO_V1",        "path": "Trips", "fmt": { "len": 32, "max": 429496729.5,                     "div": 10,            "unit": "kilometers" },                   "name": "Odometer"},
+    {"id": "VOLKSWAGEN_ODO_TCM",       "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 429496729.5,            "div": 10,                      "unit": "kilometers" },                             "name": "Transmission odometer"},
     {"id": "VOLKSWAGEN_ODO_MILEAGE_1", "path": "Trips", "fmt": { "len": 24, "max": 16777215,                                              "unit": "kilometers" },                   "name": "Odometer, mileage 1"},
-    {"id": "VOLKSWAGEN_ODO_TCM_1",     "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 4294967295,                                             "unit": "kilometers" },                             "name": "Odometer (TCM #1)",     "suggestedMetric": "odometer"}
+    {"id": "VOLKSWAGEN_ODO_TCM_1",     "path": "Trips", "fmt": { "len": 32, "blsb": true,       "max": 4294967295,                                             "unit": "kilometers" },                             "name": "Odometer (TCM #1)"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"22": "3852"}, "freq": 0.25,
   "signals": [
@@ -8419,7 +8420,7 @@
   ]},
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "1E3B"}, "freq": 1,
   "signals": [
-    {"id": "VOLKSWAGEN_DC_BATTERY_V", "path": "Battery", "fmt": { "len": 16, "max": 16383.75,  "div": 4,  "unit": "volts" }, "name": "DC battery voltage", "suggestedMetric": "starterBatteryVoltage"},
+    {"id": "VOLKSWAGEN_DC_BATTERY_V", "path": "Battery", "fmt": { "len": 16, "max": 16383.75,  "div": 4,  "unit": "volts" }, "name": "DC battery voltage"},
     {"id": "VOLKSWAGEN_HVBAT_V",      "path": "Battery", "fmt": { "len": 16, "max": 4095.9375, "div": 16, "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "starterBatteryVoltage"}
   ]},
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "1E3C"}, "freq": 1,
